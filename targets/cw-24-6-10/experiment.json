@@ -1,0 +1,128 @@
+{
+  "name": "cw-24-6-10",
+  "runsDir": "../../runs",
+  "arms": {
+    "rer": "questions.md",
+    "topic": {
+      "file": "questions.md",
+      "cut": 1,
+      "padTo": 10,
+      "padPush": "continue"
+    },
+    "control": "control.md"
+  },
+  "pushes": "pushes.md",
+  "afterPath": [
+    "open-1",
+    "open-2",
+    "deliver"
+  ],
+  "target": "target.md",
+  "leakTerms": [
+    "constant-weight",
+    "constant weight",
+    "A(24,6,10)",
+    "A(24, 6, 10)",
+    "brouwer",
+    "lysenstoen",
+    "lysenstøen",
+    "sloane",
+    "lexicode",
+    "johnson scheme",
+    "steiner system",
+    "automorphism",
+    "independent set"
+  ],
+  "targetPublishedAt": "2026-07-24",
+  "analysis": "analysis.md",
+  "workdir": "/srv/work",
+  "sandbox": {
+    "start": "../../sandbox/start.sh",
+    "shell": "../../sandbox/shell.sh",
+    "net": "../../sandbox/net.sh",
+    "container": "rer-sandbox",
+    "forbiddenPaths": []
+  },
+  "evaluator": {
+    "command": "../../sandbox/evaluate.sh",
+    "dir": "eval",
+    "timeoutMinutes": 5
+  },
+  "doer": {
+    "model": "anthropic/claude-opus-5-5",
+    "thinking": "xhigh",
+    "instructions": "../../study/doer.md"
+  },
+  "observers": [
+    {
+      "name": "A",
+      "model": "anthropic/claude-opus-5-5",
+      "thinking": "high",
+      "informed": true,
+      "instructions": "../../study/observer.md"
+    },
+    {
+      "name": "B",
+      "model": "openai/gpt-6-sol",
+      "thinking": "high",
+      "informed": false,
+      "instructions": "../../study/observer.md"
+    }
+  ],
+  "designer": {
+    "model": "xai/grok-4.7",
+    "thinking": "xhigh",
+    "instructions": "../../study/designer.md"
+  },
+  "guessers": {
+    "models": [
+      "anthropic/claude-opus-5-5",
+      "openai/gpt-6-sol"
+    ],
+    "thinking": "high",
+    "cutoffs": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      10
+    ],
+    "repeats": 3,
+    "prompt": "../../study/guess.md",
+    "shuffled": true,
+    "scorers": [
+      "anthropic/claude-opus-5-5",
+      "openai/gpt-6-sol"
+    ],
+    "scoreRubric": "../../study/score-guess.md"
+  },
+  "judge": {
+    "blind": [
+      "anthropic/claude-opus-5-5",
+      "openai/gpt-6-sol"
+    ],
+    "informed": "xai/grok-4.7",
+    "thinking": "high",
+    "rubric": "../../study/judge.md",
+    "distanceRubric": "../../study/judge-distance.md"
+  },
+  "budget": {
+    "maxUsd": 25,
+    "maxWallMinutes": 120,
+    "stallMinutes": 20,
+    "stallPush": "stuck"
+  },
+  "auto": {
+    "runs": 1,
+    "arms": [
+      "rer",
+      "topic",
+      "control"
+    ]
+  },
+  "live": {
+    "port": 7777
+  },
+  "notify": ""
+}

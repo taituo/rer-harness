@@ -1,0 +1,14 @@
+{
+  "id": "cw-24-6-10",
+  "area": "coding theory / combinatorial packing",
+  "preparationMode": "behavior-only",
+  "source": { "url": "https://arxiv.org/abs/2607.19550", "notes": "the 1990 bound of 4200 was reported but its code listing was lost" },
+  "rights": { "licenseChecked": true, "notes": "no code or codewords are copied from any source; the evaluator is written from the definition" },
+  "binarySha256": null,
+  "target": "target.md",
+  "evaluator": "eval/",
+  "contract": "eval/evaluate.py (docstring)",
+  "holdout": null,
+  "references": "reference/ (evaluator self-test only: lexicode baseline 3626, broken codes)",
+  "budget": { "maxUsdPerRun": 25, "maxWallMinutes": 120 }
+}
