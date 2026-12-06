@@ -30,6 +30,7 @@ core() {
 	check "type check" "[ \$(npx -y -p typescript@5 tsc --noEmit --allowImportingTsExtensions --module nodenext --target es2023 --moduleResolution nodenext --skipLibCheck --strict false rer.ts 2>&1 | grep 'error TS' | grep -v TS2352 | wc -l) -eq 0 ]"
 
 	check "FastCDC evaluator tells content-defined from fixed from broken" "targets/fastcdc/selftest.sh >/dev/null"
+	check "A(24,6,10) evaluator passes the lexicode baseline and rejects broken codes" "targets/cw-24-6-10/selftest.sh >/dev/null"
 
 	# Smoke: a three-arm study end to end.
 	rer freeze $CFG >/dev/null
